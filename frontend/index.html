@@ -7,49 +7,61 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>T面板 - Linux 网站管理面板</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
-  /* v1.3.40 侧边栏跟随主题色变化，与右侧一致 */
-  --bg: #f8fafc;
-  --sidebar-bg: #f8fafc;     /* light 主题：与 main 区同色 */
-  --topbar-bg: #ffffff;
+  /* v1.3.48 美化版 - 更精致配色 + 阴影系统 */
+  --bg: #f1f5f9;
+  --sidebar-bg: #ffffff;
+  --topbar-bg: rgba(255,255,255,0.85);
   --card: #ffffff;
-  --card-hover: #f1f5f9;
+  --card-hover: #f8fafc;
   --border: #e2e8f0;
-  --green: #22c55e;
-  --green-dim: rgba(34,197,94,0.15);
-  --red: #ef4444;
-  --red-dim: rgba(239,68,68,0.15);
-  --yellow: #eab308;
-  --blue: #3b82f6;
+  --green: #16a34a;
+  --green-soft: #22c55e;
+  --green-dim: rgba(22,163,74,0.1);
+  --green-glow: rgba(22,163,74,0.2);
+  --red: #dc2626;
+  --red-dim: rgba(220,38,38,0.1);
+  --yellow: #d97706;
+  --yellow-dim: rgba(217,119,6,0.1);
+  --blue: #2563eb;
+  --blue-dim: rgba(37,99,235,0.1);
   --text: #0f172a;
-  --text-dim: #64748b;
-  --text-muted: #475569;
-  --sidebar-text: #475569;      /* light: 深灰 */
-  --sidebar-text-active: #0f172a; /* light: 接近黑 */
-  --sidebar-border: #e2e8f0;   /* light: 浅边框 */
-  --sidebar-hover-bg: rgba(15,23,42,0.05); /* light: 微深 hover */
-  --sidebar-logo-text: #0f172a; /* light: 深色 */
+  --text-dim: #94a3b8;
+  --text-muted: #64748b;
+  --sidebar-text: #475569;
+  --sidebar-text-active: #0f172a;
+  --sidebar-border: #f1f5f9;
+  --sidebar-hover-bg: rgba(15,23,42,0.04);
+  --sidebar-logo-text: #0f172a;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.02);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.04), 0 2px 4px rgba(0,0,0,0.02);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,0.06), 0 4px 8px rgba(0,0,0,0.02);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-lg: 16px;
+  --transition: 0.2s ease;
 }
 
 /* v1.3.40 暗色主题（点 🌙 按钮启用） */
 :root.dark {
-  --bg: #0a0e1a;
-  --sidebar-bg: #0a0e1a;     /* dark 主题：与 main 区同色 */
-  --topbar-bg: #0f172a;
-  --card: #1a2332;
-  --card-hover: #1e293b;
-  --border: #2a3548;
+  --bg: #090d1a;
+  --sidebar-bg: #0d1225;
+  --topbar-bg: rgba(13,18,37,0.9);
+  --card: #111827;
+  --card-hover: #1a2332;
+  --border: #1e293b;
   --text: #e2e8f0;
   --text-dim: #64748b;
   --text-muted: #94a3b8;
-  --sidebar-text: #cbd5e1;      /* dark: 亮灰 */
-  --sidebar-text-active: #ffffff; /* dark: 纯白 */
-  --sidebar-border: #1e293b;   /* dark: 深色边框 */
-  --sidebar-hover-bg: rgba(255,255,255,0.06); /* dark: 微亮 hover */
-  --sidebar-logo-text: #ffffff; /* dark: 白色 */
+  --sidebar-text: #cbd5e1;
+  --sidebar-text-active: #ffffff;
+  --sidebar-border: #1e293b;
+  --sidebar-hover-bg: rgba(255,255,255,0.05);
+  --sidebar-logo-text: #ffffff;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.2), 0 1px 2px rgba(0,0,0,0.1);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.2), 0 2px 4px rgba(0,0,0,0.1);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,0.25), 0 4px 8px rgba(0,0,0,0.1);
 }
 
 /* 主题切换过渡 */
@@ -60,7 +72,7 @@ body, .sidebar, .card, .topbar, input, select, textarea, .modal, .nav-item {
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
-  font-family: 'Inter', -apple-system, sans-serif;
+  font-family: -apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
   background: var(--bg);
   color: var(--text);
   min-height: 100vh;
@@ -72,7 +84,7 @@ body {
 .sidebar {
   width: 220px;
   min-height: 100vh;
-  background: var(--sidebar-bg);  /* light=#f8fafc / dark=#0a0e1a */
+  background: var(--sidebar-bg);
   color: var(--sidebar-text);
   border-right: 1px solid var(--sidebar-border);
   display: flex;
@@ -82,6 +94,7 @@ body {
   top: 0;
   bottom: 0;
   overflow-y: auto;
+  z-index: 50;
 }
 
 /* v1.3.35 修复：html/body 兑底背景，避免 flex body 高度不足时露黑/白 */
@@ -124,25 +137,26 @@ body { background: var(--bg, #f8fafc); }
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 10px 12px;
-  border-radius: 10px;
-  color: var(--sidebar-text) !important;  /* v1.3.40: 跟随主题 */
+  padding: 9px 14px;
+  border-radius: var(--radius-sm);
+  color: var(--sidebar-text) !important;
   text-decoration: none;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.15s;
-  margin-bottom: 2px;
+  transition: all var(--transition);
+  margin: 0 6px 1px 6px;
 }
 
 .nav-item:hover {
-  background: var(--sidebar-hover-bg);  /* v1.3.40: 跟随主题 */
+  background: var(--sidebar-hover-bg);
   color: var(--sidebar-text-active) !important;
 }
 
 .nav-item.active {
   background: var(--green-dim);
-  color: var(--green);
+  color: var(--green-soft) !important;
+  font-weight: 600;
 }
 
 .nav-item .emoji { font-size: 16px; }
@@ -175,16 +189,18 @@ body { background: var(--bg, #f8fafc); }
 
 /* Topbar */
 .topbar {
-  height: 64px;
+  height: 60px;
   border-bottom: 1px solid var(--border);
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0 28px;
-  background: var(--topbar-bg, var(--card));
+  background: var(--topbar-bg);
   position: sticky;
   top: 0;
   z-index: 10;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .topbar-left {
@@ -209,10 +225,10 @@ body { background: var(--bg, #f8fafc); }
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 14px;
+  padding: 5px 12px;
   border-radius: 100px;
-  font-size: 13px;
-  font-weight: 500;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .status-pill.ok {
@@ -287,24 +303,37 @@ body { background: var(--bg, #f8fafc); }
 .stat-card {
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 20px 22px;
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+  border-color: var(--green-dim);
 }
 
 .stat-card .label {
-  font-size: 13px;
+  font-size: 12px;
+  font-weight: 600;
   color: var(--text-dim);
-  margin-bottom: 8px;
+  margin-bottom: 6px;
   display: flex;
   align-items: center;
   gap: 6px;
+  letter-spacing: 0.02em;
 }
 
 .stat-card .value {
-  font-size: 26px;
+  font-size: 28px;
   font-weight: 800;
-  color: #fff;
-  margin-bottom: 4px;
+  color: var(--text);
+  margin-bottom: 2px;
+  letter-spacing: -0.02em;
 }
 
 .stat-card .sub {
@@ -335,12 +364,18 @@ body { background: var(--bg, #f8fafc); }
 .panel {
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: var(--radius);
   overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--transition);
+}
+
+.panel:hover {
+  box-shadow: var(--shadow-md);
 }
 
 .panel-header {
-  padding: 16px 20px;
+  padding: 16px 22px;
   border-bottom: 1px solid var(--border);
   display: flex;
   align-items: center;
@@ -350,11 +385,11 @@ body { background: var(--bg, #f8fafc); }
 .panel-title {
   font-size: 15px;
   font-weight: 700;
-  color: #fff;
+  color: var(--text);
 }
 
 .panel-body {
-  padding: 16px 20px;
+  padding: 16px 22px;
 }
 
 .panel-body p {
@@ -368,7 +403,7 @@ body { background: var(--bg, #f8fafc); }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 0;
+  padding: 11px 0;
   border-bottom: 1px solid var(--border);
 }
 
@@ -393,33 +428,42 @@ body { background: var(--bg, #f8fafc); }
 
 /* Tables */
 .data-table {
-  table-layout: fixed;
   width: 100%;
   border-collapse: collapse;
 }
 
 .data-table th {
   text-align: left;
-  padding: 10px 12px;
-  font-size: 12px;
+  padding: 10px 16px;
+  font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.08em;
   color: var(--text-dim);
   border-bottom: 1px solid var(--border);
+  background: var(--bg);
 }
 
 .data-table td {
-  word-wrap: break-word;
-  max-width: 200px;
-  padding: 12px;
+  padding: 11px 16px;
   font-size: 13px;
   color: var(--text-muted);
-  border-bottom: 1px solid rgba(42,53,72,0.5);
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.data-table tr:last-child td {
+  border-bottom: none;
 }
 
 .data-table tr:hover td {
   background: var(--card-hover);
+}
+
+.data-table .domain {
+  font-weight: 600;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
 }
 
 .data-table .domain {
@@ -429,25 +473,20 @@ body { background: var(--bg, #f8fafc); }
   font-size: 13px;
 }
 
-.data-table .badge {
+.badge {
   display: inline-block;
-  padding: 3px 10px;
+  padding: 2px 10px;
   border-radius: 6px;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
+  letter-spacing: 0.02em;
 }
 
 .badge.green { background: var(--green-dim); color: var(--green); }
 .badge.red { background: var(--red-dim); color: var(--red); }
-.badge.yellow { background: rgba(234,179,8,0.15); color: var(--yellow); }
-.badge.blue { background: rgba(59,130,246,0.15); color: var(--blue); }
+.badge.yellow { background: var(--yellow-dim); color: var(--yellow); }
+.badge.blue { background: var(--blue-dim); color: var(--blue); }
 
-.data-table .actions {
-  width: 100px;
-  white-space: nowrap;
-  display: flex;
-  gap: 4px;
-}
 
 .data-table .btn-icon {
   width: 30px;
@@ -472,6 +511,32 @@ body { background: var(--bg, #f8fafc); }
 .data-table .btn-icon.danger:hover {
   background: var(--red-dim);
   color: var(--red);
+}
+.data-table td a.btn-act {
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+  margin-right: 6px;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 8px;
+  display: inline-block;
+  transition: all 0.15s;
+  background: var(--blue);
+}
+
+.data-table td a.btn-act:hover {
+  opacity: 0.85;
+}
+
+.data-table td a.btn-act.danger {
+  background: var(--red);
+  color: #fff;
+}
+
+.data-table td a.btn-act.danger:hover {
+  opacity: 0.85;
 }
 
 /* Forms */
@@ -513,11 +578,12 @@ body { background: var(--bg, #f8fafc); }
   padding: 10px 14px;
   background: var(--bg);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   color: var(--text);
   font-size: 14px;
   font-family: 'Inter', sans-serif;
-  transition: border-color 0.15s;
+  transition: all var(--transition);
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.02);
 }
 
 .form-group input:focus,
@@ -525,6 +591,13 @@ body { background: var(--bg, #f8fafc); }
 .form-group textarea:focus {
   outline: none;
   border-color: var(--green);
+  box-shadow: 0 0 0 3px var(--green-dim);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: var(--text-dim);
+  opacity: 0.6;
 }
 
 .form-group textarea {
@@ -548,43 +621,55 @@ body { background: var(--bg, #f8fafc); }
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 10px 20px;
-  border-radius: 8px;
-  font-size: 14px;
+  padding: 9px 18px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
   font-weight: 600;
   border: none;
   cursor: pointer;
-  transition: all 0.15s;
+  transition: all var(--transition);
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .btn-primary {
   background: var(--green);
   color: #fff;
+  box-shadow: 0 1px 3px var(--green-glow);
 }
 
 .btn-primary:hover {
-  background: #16a34a;
+  background: #15803d;
+  box-shadow: 0 2px 8px var(--green-glow);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
 }
 
 .btn-secondary {
-  background: var(--card-hover);
-  color: var(--text);
+  background: var(--card);
+  color: var(--text-muted);
   border: 1px solid var(--border);
 }
 
 .btn-secondary:hover {
-  background: var(--border);
+  background: var(--card-hover);
+  border-color: var(--text-dim);
+  color: var(--text);
 }
 
 .btn-danger {
-  background: var(--red-dim);
+  background: transparent;
   color: var(--red);
+  border: 1px solid var(--red-dim);
 }
 
 .btn-danger:hover {
   background: var(--red);
   color: #fff;
+  border-color: var(--red);
 }
 
 /* Log viewer */
@@ -606,24 +691,37 @@ body { background: var(--bg, #f8fafc); }
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,0.7);
+  background: rgba(0,0,0,0.6);
   display: none;
   align-items: center;
   justify-content: center;
   z-index: 100;
-  backdrop-filter: blur(4px);
+  backdrop-filter: blur(6px);
+  animation: fadeIn 0.15s ease;
 }
 
 .modal-overlay.show { display: flex; }
 
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
 .modal {
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: var(--radius-lg);
   width: 520px;
   max-width: 90vw;
   max-height: 85vh;
   overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+  animation: modalSlideUp 0.2s ease;
+}
+
+@keyframes modalSlideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
 }
 
 .modal-header {
@@ -637,7 +735,7 @@ body { background: var(--bg, #f8fafc); }
 .modal-title {
   font-size: 16px;
   font-weight: 700;
-  color: #fff;
+  color: var(--text);
 }
 
 .modal-close {
@@ -645,13 +743,14 @@ body { background: var(--bg, #f8fafc); }
   height: 32px;
   border: none;
   background: var(--card-hover);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 18px;
   color: var(--text-dim);
+  transition: all var(--transition);
 }
 
 .modal-close:hover { background: var(--red-dim); color: var(--red); }
@@ -696,46 +795,48 @@ body { background: var(--bg, #f8fafc); }
 .security-bar {
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: var(--radius);
   padding: 16px 20px;
   display: flex;
   align-items: center;
   gap: 16px;
   margin-bottom: 28px;
+  box-shadow: var(--shadow-sm);
 }
 
 .security-bar .sec-icon {
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
   border-radius: 10px;
   background: var(--green-dim);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 20px;
+  font-size: 18px;
   flex-shrink: 0;
 }
 
 .security-bar .sec-info { flex: 1; }
-.security-bar .sec-title { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 2px; }
+.security-bar .sec-title { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 2px; }
 .security-bar .sec-desc { font-size: 12px; color: var(--text-dim); }
 
 /* Tab system */
 .tabs {
   display: flex;
-  gap: 4px;
+  gap: 0;
   border-bottom: 1px solid var(--border);
   margin-bottom: 24px;
 }
 
 .tab {
-  padding: 8px 18px;
+  padding: 8px 20px;
   font-size: 14px;
   font-weight: 500;
   color: var(--text-dim);
   cursor: pointer;
   border-bottom: 2px solid transparent;
-  transition: all 0.15s;
+  transition: all var(--transition);
+  margin-bottom: -1px;
 }
 
 .tab:hover { color: var(--text); }
@@ -819,7 +920,7 @@ body { background: var(--bg, #f8fafc); }
     <input type="text" id="loginUser" placeholder="用户名" style="width:100%;padding:12px 16px;background:var(--bg);border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:15px;margin-bottom:12px;box-sizing:border-box;">
     <input type="password" id="loginPass" placeholder="密码" style="width:100%;padding:12px 16px;background:var(--bg);border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:15px;margin-bottom:16px;box-sizing:border-box;" onkeydown="if(event.key==='Enter')login()">
     <button onclick="login()" style="width:100%;padding:14px;background:var(--green);color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;">登录</button>
-    <p style="color:var(--text-dim);font-size:12px;margin-top:16px;">默认账号 admin / tpanel.cn</p>
+              <div id="loginLockoutMsg" style="color:var(--red);font-size:12px;margin-top:8px;display:none;"></div>
   </div>
 </div>
 
@@ -871,12 +972,21 @@ body { background: var(--bg, #f8fafc); }
     <a class="nav-item" data-page="files">
       <span class="emoji">📁</span> 文件
     </a>
-    <a class="nav-item" data-page="logs">💻 日志</a>
+    <a class="nav-item" data-page="logs">
       <span class="emoji">📋</span> 日志
     </a>
-  </nav>
+  </nav>    <a class="nav-item" data-page="auditlog">
+      <span class="emoji">🔍</span> 审计日志
+    </a>
+    <a class="nav-item" data-page="nginxlogs">
+      <span class="emoji">📜</span> Nginx 日志
+    </a>
+    <a class="nav-item" data-page="ipwhitelist">
+      <span class="emoji">🛡️</span> IP 白名单
+    </a>
+
   <div class="sidebar-footer">
-    <div class="version">T面板 v1.3.43.1</div>
+    <div class="version">T面板 v1.3.50</div>
     <div class="version" style="margin-top:4px;">tpanel.cn</div>
   </div>
 </aside>
@@ -903,7 +1013,7 @@ body { background: var(--bg, #f8fafc); }
 
     <!-- Dashboard -->
     <div class="page active" id="page-dashboard">
-      <div class="stats-grid">
+      <div class="stats-grid" style="grid-template-columns:repeat(5,1fr);">
         <div class="stat-card">
           <div class="label">📁 网站总数</div>
           <div class="value" id="stat-sites">-</div>
@@ -920,6 +1030,11 @@ body { background: var(--bg, #f8fafc); }
           <div class="sub">份备份</div>
         </div>
         <div class="stat-card">
+          <div class="label">📡 流量</div>
+          <div class="value" id="stat-network">-</div>
+          <div class="sub" id="stat-network-sub">网络流量</div>
+        </div>
+        <div class="stat-card">
           <div class="label">🔐 安全更新</div>
           <div class="value" id="stat-security">-</div>
           <div class="sub" id="stat-security-sub">个待安装</div>
@@ -932,7 +1047,7 @@ body { background: var(--bg, #f8fafc); }
           <div class="sec-title">安全状态：已启用自动更新</div>
           <div class="sec-desc">系统每日 03:00 自动执行安全更新</div>
         </div>
-        <button class="btn btn-primary" onclick="runSecurityUpdate()">立即更新</button>
+        
       </div>
 
       <div class="dashboard-row">
@@ -1088,7 +1203,7 @@ body { background: var(--bg, #f8fafc); }
         <h2 style="font-size:18px;font-weight:700;">网站列表</h2>
         <button class="btn btn-primary" onclick="openSiteModal()">+ 创建站点</button>
       </div>
-      <div class="panel" style="padding:0;overflow:hidden;">
+      <div class="panel" style="padding:0;">
         <table class="data-table">
           <thead>
             <tr>
@@ -1113,7 +1228,7 @@ body { background: var(--bg, #f8fafc); }
         <h2 style="font-size:18px;font-weight:700;">数据库</h2>
         <button class="btn btn-primary" onclick="openDbModal()">+ 创建数据库</button>
       </div>
-      <div class="panel" style="padding:0;overflow:hidden;">
+      <div class="panel" style="padding:0;">
         <table class="data-table">
           <thead>
             <tr>
@@ -1137,7 +1252,7 @@ body { background: var(--bg, #f8fafc); }
         <h2 style="font-size:18px;font-weight:700;">SSL 证书</h2>
         <button class="btn btn-primary" onclick="openSSLModal()">+ 申请证书</button>
       </div>
-      <div class="panel" style="padding:0;overflow:hidden;">
+      <div class="panel" style="padding:0;">
         <table class="data-table">
           <thead>
             <tr>
@@ -1160,7 +1275,7 @@ body { background: var(--bg, #f8fafc); }
         <h2 style="font-size:18px;font-weight:700;">备份记录</h2>
         <button class="btn btn-primary" onclick="openBackupModal()">+ 立即备份</button>
       </div>
-      <div class="panel" style="padding:0;overflow:hidden;">
+      <div class="panel" style="padding:0;">
         <table class="data-table">
           <thead>
             <tr>
@@ -1223,6 +1338,10 @@ body { background: var(--bg, #f8fafc); }
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:10px;">
         <h2 style="font-size:18px;font-weight:700;">📁 文件管理</h2>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <div style="position:relative;">
+            <input type="text" id="fileSearchInput" placeholder="🔍 搜索文件..." style="padding:8px 12px 8px 32px;background:var(--card);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:13px;width:180px;" onkeydown="if(event.key==='Enter')searchCurrentFiles()">
+            <span style="position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:13px;color:var(--text-dim);">🔍</span>
+          </div>
           <select id="files-site-select" onchange="switchSiteFiles()" style="padding:8px 12px;background:var(--card);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:13px;">
             <option value="">-- 选择站点 --</option>
           </select>
@@ -1255,8 +1374,13 @@ body { background: var(--bg, #f8fafc); }
         <span style="cursor:pointer;color:var(--green);" onclick="navigateFiles('')">/</span>
       </div>
 
+
+      <!-- 上级目录按钮 -->
+      <div id="parentDirBar" style="display:flex;align-items:center;gap:8px;margin-bottom:16px;">
+        <button class="btn btn-secondary" onclick="goParentDir()" id="btnParentDir" style="display:none;font-size:13px;">↑ 上级目录</button>
+      </div>
       <!-- File list -->
-      <div class="panel" style="padding:0;overflow:hidden;">
+      <div class="panel" style="padding:0;">
         <table class="data-table">
           <thead>
             <tr>
@@ -1311,17 +1435,73 @@ body { background: var(--bg, #f8fafc); }
               <button class="btn btn-secondary" onclick="chmodPreset(644)">644 (文件)</button>
               <button class="btn btn-secondary" onclick="chmodPreset(600)">600 (私密)</button>
               <button class="btn btn-secondary" onclick="chmodPreset(700)">700 (脚本)</button>
+              <button class="btn btn-secondary" onclick="chmodPreset(777)">777 (开放)</button>
               <button class="btn btn-secondary" onclick="chmodPreset(775)">775 (组共享)</button>
               <button class="btn btn-secondary" onclick="chmodPreset(664)">664 (组写)</button>
             </div>
 
-            <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
-              <label style="font-size:13px;color:var(--text-dim);min-width:60px;">自定义：</label>
-              <input type="text" id="chmodInput" maxlength="3" pattern="[0-7]{3}"
-                     style="flex:1;padding:8px 12px;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:'JetBrains Mono',monospace;font-size:14px;text-align:center;letter-spacing:2px;"
-                     placeholder="例如 755" inputmode="numeric">
+            <!-- WYSIWYG -->
+            <div style="margin-bottom:16px;">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+                <input type="text" id="chmodInput" maxlength="3" pattern="[0-7]{3}"
+                       style="width:70px;padding:8px 12px;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:'JetBrains Mono',monospace;font-size:16px;text-align:center;letter-spacing:3px;"
+                       placeholder="755" inputmode="numeric">
+                <span id="chmodPreview" style="font-family:'JetBrains Mono',monospace;font-size:15px;color:var(--text);"></span>
+              </div>
+              <div style="display:flex;gap:0;border:1px solid var(--border);border-radius:8px;overflow:hidden;">
+                <div style="flex:1;text-align:center;padding:8px 4px;background:var(--bg-soft);border-right:1px solid var(--border);">
+                  <div style="font-size:12px;font-weight:600;margin-bottom:6px;color:var(--text);">所有者</div>
+                  <div style="display:flex;justify-content:center;gap:2px;">
+                    <label style="display:flex;flex-direction:column;align-items:center;cursor:pointer;padding:4px 6px;border-radius:4px;">
+                      <span style="font-size:11px;color:var(--text-dim);margin-bottom:2px;">r</span>
+                      <input type="checkbox" class="chmod-cb" data-pos="0" data-bit="4" onchange="chmodFromCheckboxes()" style="width:16px;height:16px;cursor:pointer;">
+                    </label>
+                    <label style="display:flex;flex-direction:column;align-items:center;cursor:pointer;padding:4px 6px;border-radius:4px;">
+                      <span style="font-size:11px;color:var(--text-dim);margin-bottom:2px;">w</span>
+                      <input type="checkbox" class="chmod-cb" data-pos="0" data-bit="2" onchange="chmodFromCheckboxes()" style="width:16px;height:16px;cursor:pointer;">
+                    </label>
+                    <label style="display:flex;flex-direction:column;align-items:center;cursor:pointer;padding:4px 6px;border-radius:4px;">
+                      <span style="font-size:11px;color:var(--text-dim);margin-bottom:2px;">x</span>
+                      <input type="checkbox" class="chmod-cb" data-pos="0" data-bit="1" onchange="chmodFromCheckboxes()" style="width:16px;height:16px;cursor:pointer;">
+                    </label>
+                  </div>
+                </div>
+                <div style="flex:1;text-align:center;padding:8px 4px;background:var(--bg-soft);border-right:1px solid var(--border);">
+                  <div style="font-size:12px;font-weight:600;margin-bottom:6px;color:var(--text);">用户组</div>
+                  <div style="display:flex;justify-content:center;gap:2px;">
+                    <label style="display:flex;flex-direction:column;align-items:center;cursor:pointer;padding:4px 6px;border-radius:4px;">
+                      <span style="font-size:11px;color:var(--text-dim);margin-bottom:2px;">r</span>
+                      <input type="checkbox" class="chmod-cb" data-pos="1" data-bit="4" onchange="chmodFromCheckboxes()" style="width:16px;height:16px;cursor:pointer;">
+                    </label>
+                    <label style="display:flex;flex-direction:column;align-items:center;cursor:pointer;padding:4px 6px;border-radius:4px;">
+                      <span style="font-size:11px;color:var(--text-dim);margin-bottom:2px;">w</span>
+                      <input type="checkbox" class="chmod-cb" data-pos="1" data-bit="2" onchange="chmodFromCheckboxes()" style="width:16px;height:16px;cursor:pointer;">
+                    </label>
+                    <label style="display:flex;flex-direction:column;align-items:center;cursor:pointer;padding:4px 6px;border-radius:4px;">
+                      <span style="font-size:11px;color:var(--text-dim);margin-bottom:2px;">x</span>
+                      <input type="checkbox" class="chmod-cb" data-pos="1" data-bit="1" onchange="chmodFromCheckboxes()" style="width:16px;height:16px;cursor:pointer;">
+                    </label>
+                  </div>
+                </div>
+                <div style="flex:1;text-align:center;padding:8px 4px;background:var(--bg-soft);">
+                  <div style="font-size:12px;font-weight:600;margin-bottom:6px;color:var(--text);">其他用户</div>
+                  <div style="display:flex;justify-content:center;gap:2px;">
+                    <label style="display:flex;flex-direction:column;align-items:center;cursor:pointer;padding:4px 6px;border-radius:4px;">
+                      <span style="font-size:11px;color:var(--text-dim);margin-bottom:2px;">r</span>
+                      <input type="checkbox" class="chmod-cb" data-pos="2" data-bit="4" onchange="chmodFromCheckboxes()" style="width:16px;height:16px;cursor:pointer;">
+                    </label>
+                    <label style="display:flex;flex-direction:column;align-items:center;cursor:pointer;padding:4px 6px;border-radius:4px;">
+                      <span style="font-size:11px;color:var(--text-dim);margin-bottom:2px;">w</span>
+                      <input type="checkbox" class="chmod-cb" data-pos="2" data-bit="2" onchange="chmodFromCheckboxes()" style="width:16px;height:16px;cursor:pointer;">
+                    </label>
+                    <label style="display:flex;flex-direction:column;align-items:center;cursor:pointer;padding:4px 6px;border-radius:4px;">
+                      <span style="font-size:11px;color:var(--text-dim);margin-bottom:2px;">x</span>
+                      <input type="checkbox" class="chmod-cb" data-pos="2" data-bit="1" onchange="chmodFromCheckboxes()" style="width:16px;height:16px;cursor:pointer;">
+                    </label>
+                  </div>
+                </div>
+              </div>
             </div>
-            <div id="chmodPreview" style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text-dim);min-height:18px;margin-left:70px;"></div>
 
             <div id="chmodAlert" style="margin-top:12px;display:none;"></div>
           </div>
@@ -1421,7 +1601,7 @@ body { background: var(--bg, #f8fafc); }
         <h2 style="font-size:18px;font-weight:700;">⏰ 定时任务</h2>
         <button class="btn btn-primary" onclick="openCronModal()">+ 创建任务</button>
       </div>
-      <div class="panel" style="padding:0;overflow:hidden;">
+      <div class="panel" style="padding:0;">
         <table class="data-table">
           <thead>
             <tr>
@@ -1520,6 +1700,13 @@ body { background: var(--bg, #f8fafc); }
         </div>
       </div>
 
+      <!-- 在线升级（v1.3.49: 有新版时显示一键升级按钮） -->
+      <div class="panel" id="onlineUpgradePanel" style="padding:20px;margin-bottom:20px;display:none;">
+        <h3 style="margin:0 0 16px 0;font-size:16px;">✨ 在线升级</h3>
+        <div style="font-size:14px;color:var(--text-dim);margin-bottom:16px;">检测到新版本 <strong id="onlineNewVersion" style="color:var(--green);"></strong>，可直接下载并升级。</div>
+        <button class="btn btn-primary" id="onlineUpgradeBtn" onclick="runOnlineUpgrade()">🚀 一键升级到最新版</button>
+      </div>
+
       <!-- 手动上传升级 -->
       <div class="panel" style="padding:20px;margin-bottom:20px;">
         <h3 style="margin:0 0 16px 0;font-size:16px;">⬆️ 手动升级</h3>
@@ -1581,8 +1768,8 @@ body { background: var(--bg, #f8fafc); }
             <select id="cfg-php">
               <option value="7.4">PHP 7.4</option>
               <option value="8.0">PHP 8.0</option>
-              <option value="8.1" selected>PHP 8.1</option>
-              <option value="8.2">PHP 8.2</option>
+              <option value="8.1">PHP 8.1</option>
+              <option value="8.2" selected>PHP 8.2</option>
             </select>
           </div>
           <div class="form-group">
@@ -1656,6 +1843,63 @@ body { background: var(--bg, #f8fafc); }
       </div>
     </div>
 
+
+<!-- v1.3.48: 审计日志 -->
+<div class="page" id="page-auditlog">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+    <h2 style="font-size:18px;font-weight:700;">🔍 操作审计日志</h2>
+    <button class="btn btn-secondary" onclick="loadAuditLogs()">↻ 刷新</button>
+  </div>
+  <div class="panel" style="padding:0;">
+    <div id="auditLogList" style="max-height:600px;overflow-y:auto;">
+      <div style="padding:40px;text-align:center;color:var(--text-dim);">加载中...</div>
+    </div>
+  </div>
+</div>
+
+<!-- v1.3.48: Nginx 日志 -->
+<div class="page" id="page-nginxlogs">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:10px;">
+    <h2 style="font-size:18px;font-weight:700;">📜 Nginx 日志</h2>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <select id="nginxLogType" onchange="loadNginxLogs()" style="padding:8px 12px;background:var(--card);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:13px;">
+        <option value="access">访问日志 (access)</option>
+        <option value="error">错误日志 (error)</option>
+      </select>
+      <select id="nginxLogSite" onchange="loadNginxLogs()" style="padding:8px 12px;background:var(--card);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:13px;">
+        <option value="">-- 系统日志 --</option>
+      </select>
+      <button class="btn btn-secondary" onclick="loadNginxLogs()">↻ 刷新</button>
+    </div>
+  </div>
+  <div class="panel" style="padding:0;">
+    <div id="nginxLogList" style="max-height:650px;overflow-y:auto;background:#0a0e1a;border-radius:0 0 14px 14px;">
+      <pre id="nginxLogContent" style="margin:0;padding:16px;font-family:'JetBrains Mono',monospace;font-size:11px;line-height:1.6;color:#22c55e;white-space:pre-wrap;word-break:break-all;">加载中...</pre>
+    </div>
+  </div>
+</div>
+
+<!-- v1.3.48: IP 白名单 -->
+<div class="page" id="page-ipwhitelist">
+  <div class="alert success" id="ipwlAlert" style="display:none;"></div>
+  <div class="panel" style="padding:20px;margin-bottom:20px;">
+    <h3 style="margin:0 0 16px 0;font-size:16px;">🛡️ IP 白名单</h3>
+    <div class="form-group" style="flex-direction:row;align-items:center;gap:12px;">
+      <label style="margin:0;font-size:14px;font-weight:600;">启用白名单</label>
+      <input type="checkbox" id="ipwlEnabled" onchange="toggleIpwl()">
+      <span style="font-size:12px;color:var(--text-dim);">启用后仅允许白名单中的 IP 访问后台</span>
+    </div>
+    <div class="form-group" style="margin-top:16px;">
+      <label>允许的 IP 地址 / CIDR（每行一个）</label>
+      <textarea id="ipwlIps" rows="6" style="font-family:'JetBrains Mono',monospace;font-size:13px;" placeholder="127.0.0.1&#10;192.168.1.0/24&#10;103.233.254.0/24"></textarea>
+    </div>
+    <div style="margin-top:8px;font-size:12px;color:var(--text-dim);">
+      💡 支持单个 IP 和 CIDR 段（如 192.168.1.0/24）。启用后请确保你自己的 IP 在白名单内，否则将被锁在外面！
+    </div>
+    <button class="btn btn-primary" onclick="saveIpWhitelist()" style="margin-top:16px;">保存设置</button>
+  </div>
+</div>
+
 </div><!-- /appShell v1.3.9 -->
 
 <!-- Site Modal -->
@@ -1687,14 +1931,92 @@ body { background: var(--bg, #f8fafc); }
         <select id="site-php">
           <option value="7.4">PHP 7.4</option>
           <option value="8.0">PHP 8.0</option>
-          <option value="8.1" selected>PHP 8.1</option>
-          <option value="8.2">PHP 8.2</option>
+          <option value="8.1">PHP 8.1</option>
+          <option value="8.2" selected>PHP 8.2</option>
         </select>
       </div>
     </div>
     <div class="modal-footer">
       <button class="btn btn-secondary" onclick="closeSiteModal()">取消</button>
       <button class="btn btn-primary" onclick="createSite()">创建</button>
+    </div>
+  </div>
+</div>
+
+<!-- DB Modal -->
+<div class="modal-overlay" id="domainModal">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title">🔄 更换域名</span>
+      <button class="modal-close" onclick="closeDomainModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="alert error" id="domainModalAlert"></div>
+      <div class="form-group">
+        <label>当前域名</label>
+        <input type="text" id="dm-old" readonly style="background:var(--bg-secondary);font-family:'JetBrains Mono',monospace;">
+      </div>
+      <div class="form-group">
+        <label>新域名</label>
+        <input type="text" id="dm-new" placeholder="new-domain.com" style="font-family:'JetBrains Mono',monospace;">
+        <small style="color:var(--text-dim);font-size:12px;margin-top:4px;display:block;">
+          只改 Nginx 绑定和站点记录，不动站点文件、数据库、SSL 状态。<br>
+          ⚠️ 换域名前请先把新域名的 DNS 解析到本机；换完后如果要 HTTPS，需要到 SSL 页面重新签发证书。
+        </small>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeDomainModal()">取消</button>
+      <button class="btn btn-primary" onclick="submitChangeDomain()">确认更换</button>
+    </div>
+  </div>
+</div>
+
+<!-- v1.3.50: 站点访问密码（nginx Basic Auth） -->
+<div class="modal-overlay" id="siteAuthModal">
+  <div class="modal" style="width:520px;max-width:95vw;">
+    <div class="modal-header">
+      <span class="modal-title">🔐 访问密码</span>
+      <button class="modal-close" onclick="closeSiteAuth()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="alert error" id="siteAuthAlert" style="display:none;"></div>
+      <div class="form-group">
+        <label>站点</label>
+        <span id="sa-domain" style="font-family:'JetBrains Mono',monospace;"></span>
+      </div>
+      <div class="form-group">
+        <label>当前状态</label>
+        <div id="sa-state"></div>
+      </div>
+      <div class="form-group">
+        <label>登录账号</label>
+        <table style="width:100%;border-collapse:collapse;font-size:13px;">
+          <thead><tr><th style="text-align:left;padding:4px;">用户名</th><th style="text-align:left;padding:4px;">添加时间</th><th style="text-align:left;padding:4px;">操作</th></tr></thead>
+          <tbody id="sa-users"></tbody>
+        </table>
+      </div>
+      <div class="form-group">
+        <label>保护路径</label>
+        <input type="text" id="sa-path" placeholder="留空 = 整站；如 /blog/ 只保护该路径" style="font-family:'JetBrains Mono',monospace;">
+        <small style="color:var(--text-dim);font-size:12px;margin-top:6px;display:block;">
+          留空 = 整个站点需要密码；填 /blog/ 则只有该路径需要（站内其它页面照常访问）。
+        </small>
+      </div>
+      <div class="form-group">
+        <label>添加账号</label>
+        <input type="text" id="sa-username" placeholder="用户名（字母/数字/._@-）" style="font-family:'JetBrains Mono',monospace;">
+        <input type="password" id="sa-password" placeholder="密码（至少 6 位）" style="margin-top:8px;">
+        <small style="color:var(--text-dim);font-size:12px;margin-top:6px;display:block;">
+          保存后自动开启认证：Nginx 会要求输入账号密码（Basic Auth），密码用 crypt 哈希存储。<br>
+          证书验证目录 /.well-known/acme-challenge/ 已自动放行，不影响证书续期。
+        </small>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeSiteAuth()">关闭</button>
+      <button class="btn btn-secondary" id="sa-toggle" onclick="toggleSiteAuth()">开启访问密码</button>
+      <button class="btn btn-primary" onclick="addSiteAuthUser()">保存账号</button>
     </div>
   </div>
 </div>
@@ -1869,6 +2191,34 @@ let token = localStorage.getItem('tpanel_token') || '';
 // Auth
 // =====================
 
+
+// v1.3.48: Toast 通知系统
+function showToast(msg, type) {
+  type = type || 'info';
+  let container = document.getElementById('toastContainer');
+  if (!container) {
+    container = document.createElement('div');
+    container.id = 'toastContainer';
+    container.className = 'toast-container';
+    document.body.appendChild(container);
+  }
+  const toast = document.createElement('div');
+  toast.className = 'toast ' + type;
+  toast.textContent = msg;
+  container.appendChild(toast);
+  setTimeout(() => { if (toast.parentNode) toast.remove(); }, 5000);
+}
+
+// Patch alert() to use toast (keep confirm() as is)
+const _origAlert = window.alert;
+window.alert = function(msg) {
+  if (typeof msg === 'string' && msg.length < 100) {
+    showToast(msg, 'info');
+  } else {
+    _origAlert(msg);
+  }
+};
+
 async function checkAuth() {
   if (!token) { showLogin(); return; }
   const r = await fetch(API + '/auth/check', {
@@ -1928,6 +2278,7 @@ function initTheme() {
 }
 // 页面加载时立刻跑（别等 DOMContentLoaded）
 initTheme();
+checkAuth();
 
 async function login() {
   const user = document.getElementById('loginUser').value;
@@ -1941,8 +2292,15 @@ async function login() {
   if (d.code === 0) {
     token = d.token;
     localStorage.setItem('tpanel_token', token);
-    hideLogin();   // 修复 v1.3.9：先显示后台骨架，再 initApp()，否则 setupNav 找不到 .nav-item
+    hideLogin();
     initApp();
+  } else if (d.locked) {
+    const lockMsg = document.getElementById('loginLockoutMsg');
+    if (lockMsg) {
+      lockMsg.textContent = '🔒 登录已锁定，请在 ' + d.remaining_minutes + ' 分钟后重试';
+      lockMsg.style.display = 'block';
+      document.getElementById('loginPass').value = '';
+    }
   } else {
     const al = document.getElementById('loginAlert');
     if (al) { al.textContent = d.msg; al.style.display = 'block'; }
@@ -1998,7 +2356,7 @@ function setupNav() {
       item.classList.add('active');
       document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
       document.getElementById('page-' + page).classList.add('active');
-      const titles = { upgrade:'系统升级', dashboard:'仪表盘', sites:'网站管理', databases:'数据库', ssl:'SSL证书', backups:'备份', security:'安全中心', software:'软件市场', settings:'设置', logs:'安全日志', files:'文件管理', cronjobs:'定时任务' };
+      const titles = { upgrade:'系统升级', dashboard:'仪表盘', sites:'网站管理', databases:'数据库', ssl:'SSL证书', backups:'备份', security:'安全中心', software:'软件市场', settings:'设置', logs:'安全日志', files:'文件管理', cronjobs:'定时任务', auditlog:'审计日志', nginxlogs:'Nginx 日志', ipwhitelist:'IP 白名单' };
       document.getElementById('pageTitle').textContent = titles[page] || page;
       if (page === 'sites') loadSites();
       if (page === 'databases') loadDbs();
@@ -2092,6 +2450,20 @@ async function loadDashboard() {
     document.getElementById('stat-security').parentElement.querySelector('.sub').style.color = sec > 0 ? 'var(--yellow)' : 'var(--green)';
   } catch(e) { console.error(e); }
 
+  // 加载网络流量统计
+  try {
+    const net = await api('/system/network');
+    if (net.code === 0 && net.data) {
+      const ifaces = Object.keys(net.data);
+      if (ifaces.length > 0) {
+        const primary = ifaces[0];
+        const d = net.data[primary];
+        document.getElementById('stat-network').textContent = d.rx_gb + ' G';
+        document.getElementById('stat-network-sub').textContent = '↓' + d.rx_gb + 'G ↑' + d.tx_gb + 'G';
+      }
+    }
+  } catch(e) {}
+
   // 加载站点数量
   try {
     const sites = await api('/sites');
@@ -2122,8 +2494,10 @@ async function loadSites() {
       <td><span class="badge ${s.ssl_enabled ? 'green' : 'blue'}">${s.ssl_enabled ? '已启用' : '未启用'}</span></td>
       <td>${s.created_at ? s.created_at.split('T')[0] : '-'}</td>
       <td class="actions">
-        <button class="btn-icon" title="备份" onclick="quickBackup(${s.id})">💾</button>
-        <button class="btn-icon danger" title="删除" onclick="deleteSite(${s.id},'${s.domain}')">🗑️</button>
+        <a href="#" class="btn-act" onclick="quickBackup(${s.id});return false">备份</a>
+        <a href="#" class="btn-act" onclick="changeDomain(${s.id},'${s.domain}');return false">换域名</a>
+        <a href="#" class="btn-act" onclick="openSiteAuth(${s.id},'${s.domain}');return false">🔐 密码</a>
+        <a href="#" class="btn-act danger" onclick="deleteSite(${s.id},'${s.domain}');return false">删除</a>
       </td>
     </tr>`).join('');
 }
@@ -2167,6 +2541,147 @@ async function deleteSite(id, domain) {
   const d = await api('/sites/' + id, { method: 'DELETE' });
   if (d.code === 0) loadSites();
   else alert(d.msg);
+}
+
+// v1.3.48: 站点换域名
+let __domainSiteId = null;
+function changeDomain(id, currentDomain) {
+  __domainSiteId = id;
+  document.getElementById('dm-old').value = currentDomain;
+  document.getElementById('dm-new').value = '';
+  const al = document.getElementById('domainModalAlert');
+  al.className = 'alert error'; al.style.display = 'none'; al.textContent = '';
+  document.getElementById('domainModal').classList.add('show');
+  setTimeout(() => document.getElementById('dm-new').focus(), 100);
+}
+function closeDomainModal() {
+  document.getElementById('domainModal').classList.remove('show');
+  __domainSiteId = null;
+}
+async function submitChangeDomain() {
+  if (!__domainSiteId) return;
+  const newDom = document.getElementById('dm-new').value.trim().toLowerCase();
+  const oldDom = document.getElementById('dm-old').value.trim();
+  const al = document.getElementById('domainModalAlert');
+  if (!newDom) { showAlert('domainModalAlert', '请输入新域名'); return; }
+  if (newDom === oldDom) { showAlert('domainModalAlert', '新域名与旧域名相同'); return; }
+  if (!confirm(`确定将站点域名从\n  ${oldDom}\n更换为\n  ${newDom}\n？\n\n请确保新域名已解析到本机。`)) return;
+
+  const btn = document.querySelector('#domainModal .btn-primary');
+  btn.disabled = true; btn.textContent = '提交中...';
+  try {
+    const d = await api('/sites/' + __domainSiteId + '/domain', {
+      method: 'PUT',
+      body: JSON.stringify({ new_domain: newDom })
+    });
+    if (d.code === 0) {
+      closeDomainModal();
+      loadSites();
+      alert('✅ ' + (d.msg || '域名更换成功') + '\n\n如需 HTTPS，请在 SSL 页面为新域名重新签发证书。');
+    } else {
+      showAlert('domainModalAlert', d.msg || '更换失败');
+    }
+  } catch (e) {
+    showAlert('domainModalAlert', '网络错误: ' + e.message);
+  } finally {
+    btn.disabled = false; btn.textContent = '确认更换';
+  }
+}
+
+// ============================================================
+// v1.3.50: 站点访问密码（nginx Basic Auth）
+// ============================================================
+let __authSiteId = null;
+
+function openSiteAuth(id, domain) {
+  __authSiteId = id;
+  document.getElementById('sa-domain').textContent = domain;
+  document.getElementById('sa-username').value = '';
+  document.getElementById('sa-password').value = '';
+  document.getElementById('sa-path').value = '';
+  const al = document.getElementById('siteAuthAlert');
+  al.className = 'alert error'; al.style.display = 'none'; al.textContent = '';
+  document.getElementById('siteAuthModal').classList.add('show');
+  loadSiteAuth();
+}
+
+function closeSiteAuth() {
+  document.getElementById('siteAuthModal').classList.remove('show');
+  __authSiteId = null;
+}
+
+async function loadSiteAuth() {
+  if (!__authSiteId) return;
+  const d = await api('/sites/' + __authSiteId + '/auth');
+  const stateBox = document.getElementById('sa-state');
+  const tb = document.getElementById('sa-users');
+  const btn = document.getElementById('sa-toggle');
+  if (!d || d.code !== 0) {
+    stateBox.innerHTML = '<span style="color:var(--red)">' + (d && d.msg ? d.msg : '读取失败') + '</span>';
+    tb.innerHTML = '';
+    return;
+  }
+  const st = d.data || {};
+  stateBox.innerHTML = (st.enabled
+      ? '<span class="badge green">已开启</span>'
+      : '<span class="badge blue">未开启</span>')
+    + ' <span style="color:var(--text-dim);font-size:12px;">范围：' + (st.path || '整站')
+    + ' · 配置文件：' + (st.conf || '-') + '</span>';
+  const pEl = document.getElementById('sa-path');
+  if (pEl && document.activeElement !== pEl) pEl.value = st.path || '';
+  if (!st.users || st.users.length === 0) {
+    tb.innerHTML = '<tr><td colspan="3" style="text-align:center;color:var(--text-dim);padding:14px;">还没有账号</td></tr>';
+  } else {
+    tb.innerHTML = st.users.map(u => '<tr>'
+      + '<td style="font-family:\'JetBrains Mono\',monospace;padding:4px;">' + u.username + '</td>'
+      + '<td style="padding:4px;">' + (u.created_at ? u.created_at.split('T')[0] : '-') + '</td>'
+      + '<td style="padding:4px;"><a href="#" class="btn-act danger" onclick="delSiteAuthUser(\'' + u.username + '\');return false">删除</a></td>'
+      + '</tr>').join('');
+  }
+  btn.dataset.enabled = st.enabled ? '1' : '0';
+  btn.textContent = st.enabled ? '关闭访问密码' : '开启访问密码';
+  btn.className = 'btn ' + (st.enabled ? 'btn-secondary' : 'btn-primary');
+}
+
+async function addSiteAuthUser() {
+  if (!__authSiteId) return;
+  const u = document.getElementById('sa-username').value.trim();
+  const p = document.getElementById('sa-password').value;
+  const path = document.getElementById('sa-path').value.trim();
+  if (!u) { showAlert('siteAuthAlert', '请填写用户名'); return; }
+  if (!p || p.length < 6) { showAlert('siteAuthAlert', '密码至少 6 位'); return; }
+  const d = await api('/sites/' + __authSiteId + '/auth/user', {
+    method: 'POST',
+    body: JSON.stringify({ username: u, password: p, path: path })
+  });
+  if (d.code === 0) {
+    document.getElementById('sa-username').value = '';
+    document.getElementById('sa-password').value = '';
+    loadSiteAuth();
+  } else {
+    showAlert('siteAuthAlert', d.msg);
+  }
+}
+
+async function delSiteAuthUser(username) {
+  if (!confirm('确定删除账号 ' + username + '？')) return;
+  const d = await api('/sites/' + __authSiteId + '/auth/user/' + encodeURIComponent(username), { method: 'DELETE' });
+  if (d.code === 0) loadSiteAuth();
+  else alert(d.msg);
+}
+
+async function toggleSiteAuth() {
+  if (!__authSiteId) return;
+  const btn = document.getElementById('sa-toggle');
+  const enabled = btn.dataset.enabled === '1';
+  if (!enabled && !confirm('开启后，访问该站点需要输入账号密码。确认开启？')) return;
+  if (enabled && !confirm('关闭后该站点将不再需要密码。确认关闭？')) return;
+  const d = await api('/sites/' + __authSiteId + '/auth/toggle', {
+    method: 'POST',
+    body: JSON.stringify({ enabled: !enabled })
+  });
+  if (d.code === 0) loadSiteAuth();
+  else showAlert('siteAuthAlert', d.msg);
 }
 
 async function quickBackup(siteId) {
@@ -2220,7 +2735,7 @@ async function loadDbs() {
     window._dbSecrets[s.id] = s.db_pass || '';
     return `
     <tr>
-      <td class="domain" style="cursor:pointer;color:var(--blue);text-decoration:underline" onclick="openPhpMyAdmin(${s.id},'${s.name}')" title="点击打开 phpMyAdmin 管理 ${s.name}">${s.name}</td>
+      <td>${s.name}</td>
       <td>${s.db_user}</td>
       <td style="font-family:'JetBrains Mono',monospace;">
         <span id="db-pass-${s.id}">••••••••</span>
@@ -2229,9 +2744,9 @@ async function loadDbs() {
       <td>${s.charset}</td>
       <td>${s.created_at ? s.created_at.split('T')[0] : '-'}</td>
       <td class="actions">
-        <button class="btn-icon" title="打开 phpMyAdmin" onclick="openPhpMyAdmin(${s.id},'${s.name}')">🐘</button>
-        <button class="btn-icon" title="修改密码" onclick="openChangeDbPassModal(${s.id},'${s.name}')">🔑</button>
-        <button class="btn-icon danger" onclick="deleteDb(${s.id},'${s.name}')">🗑️</button>
+        <a href="#" class="btn-act" onclick="openPhpMyAdmin(${s.id},'${s.name}');return false">管理</a>
+        <a href="#" class="btn-act" onclick="openChangeDbPassModal(${s.id},'${s.name}');return false">改密</a>
+        <a href="#" class="btn-act danger" onclick="deleteDb(${s.id},'${s.name}');return false">删除</a>
       </td>
     </tr>`;
   }).join('');
@@ -2320,26 +2835,6 @@ async function deleteDb(id, name) {
 // SSL
 // =====================
 
-async function loadSSL() {
-  const d = await api('/ssl/certs');
-  const tbody = document.getElementById('sslTable');
-  if (!d.data || d.data.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:40px;color:var(--text-dim);">暂无证书</td></tr>';
-    return;
-  }
-  tbody.innerHTML = d.data.map(s => `
-    <tr>
-      <td class="domain">${s.domain}</td>
-      <td style="font-size:12px;">${s.cert_path}</td>
-      <td>${s.expire_date || '-'}</td>
-      <td><span class="badge ${s.auto_renew ? 'green' : 'yellow'}">${s.auto_renew ? '已启用' : '未启用'}</span></td>
-      <td class="actions">
-        <button class="btn-icon" onclick="renewSSL(${s.id})">🔄</button>
-        <button class="btn-icon danger" onclick="deleteBackup(${b.id})" title="删除备份">🗑️</button>
-      </td>
-    </tr>`).join('');
-}
-
 async function openSSLModal() {
   const sites = await api('/sites');
   const sel = document.getElementById('ssl-site');
@@ -2379,14 +2874,14 @@ async function loadBackups() {
   }
   tbody.innerHTML = d.data.map(b => `
     <tr>
-      <td>${b.domain || b.site_id}</td>
+      <td>${b.domain || ('站点#' + b.site_id + '（已删除）')}</td>
       <td><span class="badge blue">${b.type}</span></td>
       <td>${b.size ? Math.round(b.size/1024) + ' KB' : '-'}</td>
       <td><span class="badge ${b.status === 'success' ? 'green' : 'red'}">${b.status}</span></td>
       <td>${b.created_at ? b.created_at.replace('T',' ').slice(0,16) : '-'}</td>
       <td class="actions">
-        <button class="btn-icon" onclick="downloadBackup(${b.id})" title="下载备份">⬇️</button><button class="btn-icon" onclick="restoreBackup(${b.id})" title="恢复备份">↩️</button>
-        <button class="btn-icon danger" onclick="deleteBackup(${b.id})" title="删除备份">🗑️</button>
+        <a href="#" class="btn-act" onclick="downloadBackup(${b.id});return false">下载</a><a href="#" class="btn-act" onclick="restoreBackup(${b.id});return false">恢复</a>
+        <a href="#" class="btn-act danger" onclick="deleteBackup(${b.id});return false">删除</a>
       </td>
     </tr>`).join('');
 }
@@ -2475,6 +2970,10 @@ async function loadSecurity() {
     document.getElementById('sec-updatable').textContent = d.data.upgradable_security_packages || 0;
     document.getElementById('sec-errors').textContent = d.data.recent_errors || 0;
     document.getElementById('sec-firewall').textContent = '已启用';
+    const lastRun = d.data.last_run;
+    if (lastRun) {
+      document.getElementById('sec-last-run').textContent = lastRun.slice(0, 16);
+    }
   } catch(e) {}
 }
 
@@ -2762,11 +3261,16 @@ async function loadLogs() {
 async function changePassword() {
   const cur = document.getElementById('curPass').value;
   const neu = document.getElementById('newPass').value;
+  if (!cur) { showAlert('settingsAlert', '请输入旧密码'); return; }
   if (!neu || neu.length < 8) { showAlert('settingsAlert', '新密码至少8位'); return; }
-  const al = document.getElementById('settingsAlert');
-  al.textContent = '密码修改功能开发中...';
-  al.className = 'alert show success';
-  setTimeout(() => { al.className = 'alert'; }, 3000);
+  const r = await api('/auth/change-password', { method: 'POST', body: JSON.stringify({ old_password: cur, new_password: neu }) });
+  if (r.code === 0) {
+    showAlert('settingsAlert', '密码修改成功！', 'success');
+    document.getElementById('curPass').value = '';
+    document.getElementById('newPass').value = '';
+  } else {
+    showAlert('settingsAlert', r.msg || '修改失败');
+  }
 }
 
 async function loadSettingsPage() {
@@ -2873,7 +3377,9 @@ async function loadFileList() {
     bread += `<span style="color:var(--text-dim)"> / </span><span style="cursor:pointer;color:var(--text-muted);" onclick="navigateFiles('${accum.slice(0,-1)}')">${p}</span>`;
   });
   document.getElementById('fileBreadcrumb').innerHTML = bread;
-
+  // 显示/隐藏上级目录按钮
+  var btnP = document.getElementById('btnParentDir');
+  if (btnP) btnP.style.display = currentPath ? 'inline-block' : 'none';
   // Render table
   tbody.innerHTML = d.data.map(item => {
     const icon = item.type === 'dir' ? '📁' : getFileIcon(item.name);
@@ -2888,10 +3394,11 @@ async function loadFileList() {
       <td style="font-size:13px;">${item.modified}</td>
       <td><span class="badge" style="font-family:'JetBrains Mono',monospace;">${perms}</span></td>
       <td class="actions">
-        ${item.type === 'file' ? `<button class="btn-icon" onclick="openFileEditor('${item.name}')" title="编辑">✏️</button><button class="btn-icon" onclick="downloadFile('${item.name}')" title="下载">⬇️</button>` : ''}
-        ${isArchive(item.name) ? `<button class="btn-icon" onclick="openExtractDialog('${item.name}')" title="解压">📦</button>` : ''}
-        <button class="btn-icon" onclick="openChmodDialog('${item.name}', ${item.permissions})" title="修改权限">🔐</button>
-        <button class="btn-icon danger" onclick="deleteFileItem('${item.name}')" title="删除">🗑️</button>
+        ${item.type === 'file' ? `<a href="#" class="btn-act" onclick="openFileEditor('${item.name}');return false">编辑</a><a href="#" class="btn-act" onclick="downloadFile('${item.name}');return false">下载</a>` : ''}
+        ${isArchive(item.name) ? `<a href="#" class="btn-act" onclick="openExtractDialog('${item.name}');return false">解压</a>` : ''}
+        <a href="#" class="btn-act" onclick="openRenameDialog('${item.name}');return false">重命名</a>
+        <a href="#" class="btn-act" onclick="openChmodDialog('${item.name}', ${item.permissions});return false">权限</a>
+        <a href="#" class="btn-act danger" onclick="deleteFileItem('${item.name}');return false">删除</a>
       </td>
     </tr>`;
   }).join('');
@@ -2978,6 +3485,20 @@ function closeChmodDialog() {
 function chmodPreset(mode) {
   $('chmodInput').value = String(mode);
   updateChmodPreview();
+  chmodSyncCheckboxes();
+}
+
+function chmodFromCheckboxes() {
+  let mode = '';
+  for (let pos = 0; pos < 3; pos++) {
+    let val = 0;
+    document.querySelectorAll('.chmod-cb[data-pos="' + pos + '"]').forEach(cb => {
+      if (cb.checked) val += parseInt(cb.dataset.bit);
+    });
+    mode += val;
+  }
+  $('chmodInput').value = mode;
+  updateChmodPreview();
 }
 
 function updateChmodPreview() {
@@ -3043,10 +3564,13 @@ function showChmodAlert(msg, type) {
   }
 }
 
-// 实时预览（input 事件）
+// 实时预览 + 勾选框同步（input 事件）
 document.addEventListener('DOMContentLoaded', () => {
   const input = document.getElementById('chmodInput');
-  if (input) input.addEventListener('input', updateChmodPreview);
+  if (input) input.addEventListener('input', () => {
+    updateChmodPreview();
+    chmodSyncCheckboxes();
+  });
 });
 
 async function saveFile() {
@@ -3196,6 +3720,13 @@ async function doUpload(file) {
 
 function refreshFiles() { loadFileList(); }
 
+function goParentDir() {
+  if (!currentPath) return;
+  const parts = currentPath.split("/").filter(Boolean);
+  parts.pop();
+  navigateFiles(parts.join("/"));
+}
+
 function initFileManager() {
   loadFileSites();
   document.getElementById('files-site-select').value && (currentSiteId = document.getElementById('files-site-select').value);
@@ -3222,9 +3753,7 @@ async function loadSSL() {
       <td><span class="badge ${dayClass}">${expire}</span></td>
       <td><span class="badge ${s.auto_renew ? 'green' : 'yellow'}">${s.auto_renew ? '已启用' : '未启用'}</span></td>
       <td class="actions">
-        <button class="btn-icon" onclick="renewSingleSSL(${s.id})" title="续期">🔄</button>
-        <button class="btn-icon" onclick="deploySSL('${s.domain}')" title="部署HTTPS">🔐</button>
-        <button class="btn-icon danger" onclick="deleteSSL(${s.id})">🗑️</button>
+        <a href="#" class="btn-act danger" onclick="deleteSSL(${s.id});return false">删除</a>
       </td>
     </tr>`;
   }).join('');
@@ -3298,9 +3827,9 @@ async function loadCronJobs() {
       <td><span class="badge ${enabled ? 'green' : 'yellow'}">${enabled ? '启用' : '禁用'}</span></td>
       <td style="font-size:12px;color:var(--text-dim);">${lastRun}</td>
       <td class="actions">
-        <button class="btn-icon" onclick="runCronNow(${j.id})" title="立即执行">▶️</button>
-        <button class="btn-icon" onclick="toggleCron(${j.id}, ${!enabled})" title="${enabled ? '暂停' : '启用'}">${enabled ? '⏸️' : '▶️'}</button>
-        <button class="btn-icon danger" onclick="deleteCron(${j.id})" title="删除">🗑️</button>
+        <a href="#" class="btn-act" onclick="runCronNow(${j.id});return false">执行</a>
+        <a href="#" class="btn-act" onclick="toggleCron(${j.id}, ${!enabled});return false">${enabled ? "暂停" : "启用"}</a>
+        <a href="#" class="btn-act danger" onclick="deleteCron(${j.id});return false">删除</a>
       </td>
     </tr>`;
   }).join('');
@@ -3488,7 +4017,7 @@ async function loadAdminFiles(path) {
   tbody.innerHTML = d.data.map(f => {
     const icon = f.type === 'dir' ? '📁' : '📄';
     const onclick = f.type === 'dir' ? 'adminNavigateTo(\'' + f.name + '\')' : 'openAdminFile(\'' + f.name + '\')';
-    return '<tr><td><span style="cursor:pointer;' + (f.type === 'dir' ? 'color:var(--green);' : '') + '" onclick="' + onclick + '">' + icon + ' ' + f.name + '</span></td><td>' + f.size_str + '</td><td>' + f.modified + '</td><td><code>' + f.perm_str + '</code></td><td class="actions">' + (f.type !== 'dir' ? '<button class="btn-icon" onclick="openAdminFile(\'' + f.name + '\')">✏️</button><button class="btn-icon" onclick="downloadFile(\'' + f.name + '\')" title="下载">⬇️</button>' : '') + (isArchive(f.name) ? '<button class="btn-icon" onclick="openExtractDialog(\'' + f.name + '\', true)" title="解压">📦</button>' : '') + '<button class="btn-icon danger" onclick="deleteAdminFile(\'' + f.name + '\', \'' + f.type + '\')">🗑️</button></td></tr>';
+    return '<tr><td><span style="cursor:pointer;' + (f.type === 'dir' ? 'color:var(--green);' : '') + '" onclick="' + onclick + '">' + icon + ' ' + f.name + '</span></td><td>' + f.size_str + '</td><td>' + f.modified + '</td><td><code>' + f.perm_str + '</code></td><td class="actions">' + (f.type !== 'dir' ? '<a href="#" class="btn-act" onclick="openAdminFile(\'' + f.name + '\');return false">编辑</a><a href="#" class="btn-act" onclick="downloadFile(\'' + f.name + '\');return false">下载</a>' : '') + (isArchive(f.name) ? '<a href="#" class="btn-act" onclick="openExtractDialog(\'' + f.name + '\', true);return false">解压</a>' : '') + '<a href="#" class="btn-act" onclick="openRenameDialogAdmin(\'' + f.name + '\');return false">重命名</a>' + '<a href="#" class="btn-act danger" onclick="deleteAdminFile(\'' + f.name + '\', \'' + f.type + '\');return false">删除</a></td></tr>';
   }).join('');
 }
 
@@ -3563,10 +4092,43 @@ async function loadUpgradePage() {
   document.getElementById('releaseNotes').textContent = d.data.release_notes;
   if (d.data.has_update) {
     document.getElementById('versionStatus').innerHTML = '<span style="color:var(--green);">✨ 有新版本可用</span>';
+    const panel = document.getElementById('onlineUpgradePanel');
+    if (panel) {
+      panel.style.display = 'block';
+      const nv = document.getElementById('onlineNewVersion');
+      if (nv) nv.textContent = 'v' + d.data.latest;
+    }
   } else {
     document.getElementById('versionStatus').innerHTML = '<span style="color:var(--text-dim);">✅ 已是最新版本</span>';
   }
   renderUpgradeBackupList(d.backups);
+}
+
+// v1.3.49: 在线一键升级
+async function runOnlineUpgrade() {
+  if (!confirm('检测到新版本，是否下载并升级？\n升级前会自动备份当前版本。')) return;
+  const btn = document.getElementById('onlineUpgradeBtn');
+  const al = document.getElementById('upgradeAlert');
+  btn.disabled = true; btn.textContent = '⏳ 升级中，请勿关闭...';
+  al.className = 'alert show';
+  al.style.display = 'block';
+  al.textContent = '⏳ 正在下载并升级，请勿关闭页面...';
+  try {
+    const d = await api('/upgrade/online', { method: 'POST' });
+    if (d.code === 0) {
+      al.className = 'alert show success';
+      al.textContent = '✅ ' + (d.msg || '升级成功') + ' 页面即将刷新...';
+      setTimeout(() => window.location.reload(), 3000);
+    } else {
+      al.className = 'alert show error';
+      al.textContent = '❌ ' + (d.msg || '升级失败');
+      btn.disabled = false; btn.textContent = '🚀 一键升级到最新版';
+    }
+  } catch (e) {
+    al.className = 'alert show error';
+    al.textContent = '❌ 网络错误: ' + e.message;
+    btn.disabled = false; btn.textContent = '🚀 一键升级到最新版';
+  }
 }
 
 function renderUpgradeBackupList(backups) {
@@ -3687,12 +4249,189 @@ function ctxDownload() { document.getElementById("fileContextMenu").style.displa
 function ctxEdit() { document.getElementById("fileContextMenu").style.display = "none"; openFileEditor(ctxTargetName); }
 function ctxExtract() { document.getElementById("fileContextMenu").style.display = "none"; openExtractDialog(ctxTargetName); }
 function ctxDelete() { document.getElementById("fileContextMenu").style.display = "none"; deleteFileItem(ctxTargetName); }
+
+
+// ============================
+// v1.3.48+ 文件重命名
+// ============================
+function ctxRename() {
+  document.getElementById("fileContextMenu").style.display = "none";
+  openRenameDialog(ctxTargetName);
+}
+
+async function openRenameDialog(name) {
+  const newName = prompt('请输入新文件名称：', name);
+  if (!newName || newName === name) return;
+  if (newName.includes('/') || newName.includes('\\0')) {
+    alert('文件名不合法，不能包含 /');
+    return;
+  }
+  const filepath = currentPath ? currentPath + '/' + name : name;
+  const d = await api('/files/rename', {
+    method: 'POST',
+    body: JSON.stringify({
+      site_id: currentSiteId,
+      path: filepath,
+      new_name: newName
+    })
+  });
+  if (d.code === 0) {
+    navigateFiles(currentPath);
+    showToast('已重命名为 ' + newName, 'success');
+  } else {
+    alert(d.msg);
+  }
+}
+
+async function openRenameDialogAdmin(name) {
+  const newName = prompt('请输入新文件名称：', name);
+  if (!newName || newName === name) return;
+  if (newName.includes('/') || newName.includes('\\0')) {
+    alert('文件名不合法，不能包含 /');
+    return;
+  }
+  const fullPath = currentAdminPath.endsWith('/') ? currentAdminPath + name : currentAdminPath + '/' + name;
+  const d = await api('/admin/files/rename', {
+    method: 'POST',
+    body: JSON.stringify({
+      path: fullPath,
+      new_name: newName
+    })
+  });
+  if (d.code === 0) {
+    loadAdminFiles(currentAdminPath);
+    showToast('已重命名为 ' + newName, 'success');
+  } else {
+    alert(d.msg);
+  }
+}
+
+// ============================
+// v1.3.48 审计日志
+// ============================
+async function loadAuditLogs() {
+  const container = document.getElementById('auditLogList');
+  container.innerHTML = '<div style="padding:40px;text-align:center;color:var(--text-dim);">加载中...</div>';
+  const d = await api('/audit/logs');
+  if (d.code !== 0 || !d.data || d.data.length === 0) {
+    container.innerHTML = '<div style="padding:40px;text-align:center;color:var(--text-dim);">暂无审计日志</div>';
+    return;
+  }
+  container.innerHTML = '<table class="data-table"><thead><tr><th>时间</th><th>用户</th><th>IP</th><th>操作</th></tr></thead><tbody>' +
+    d.data.map(l => '<tr><td style="font-size:12px;color:var(--text-dim);font-family:monospace;">' + l.time + '</td><td>' + l.username + '</td><td style="font-family:monospace;font-size:12px;">' + l.ip + '</td><td>' + escapeHtml(l.action) + '</td></tr>').join('') +
+    '</tbody></table>';
+}
+
+// ============================
+// v1.3.48 Nginx 日志
+// ============================
+async function loadNginxLogs() {
+  const logType = document.getElementById('nginxLogType').value;
+  const siteId = document.getElementById('nginxLogSite').value;
+  const content = document.getElementById('nginxLogContent');
+  content.textContent = '加载中...';
+  let url = '/nginx/logs?type=' + logType + '&lines=200';
+  if (siteId) url += '&site_id=' + siteId;
+  const d = await api(url);
+  if (d.code !== 0) {
+    content.textContent = '加载失败: ' + d.msg;
+    return;
+  }
+  if (!d.data || d.data.length === 0) {
+    content.textContent = '(空)';
+    return;
+  }
+  content.textContent = d.data.join('\n');
+}
+
+async function initNginxLogs() {
+  // Load site list
+  const d = await api('/sites');
+  const sel = document.getElementById('nginxLogSite');
+  sel.innerHTML = '<option value="">-- 系统日志 --</option>' +
+    (d.data || []).map(s => '<option value="' + s.id + '">' + s.domain + '</option>').join('');
+  loadNginxLogs();
+}
+
+// ============================
+// v1.3.48 IP 白名单
+// ============================
+async function loadIpWhitelist() {
+  const d = await api('/security/ip-whitelist');
+  if (d.code !== 0) return;
+  document.getElementById('ipwlEnabled').checked = d.data.enabled;
+  document.getElementById('ipwlIps').value = (d.data.ips || []).join('\n');
+}
+
+async function saveIpWhitelist() {
+  const enabled = document.getElementById('ipwlEnabled').checked;
+  const ips = document.getElementById('ipwlIps').value.split('\n').map(s => s.trim()).filter(Boolean);
+  const d = await api('/security/ip-whitelist', {
+    method: 'POST',
+    body: JSON.stringify({ enabled, ips })
+  });
+  if (d.code === 0) {
+    showAlert('ipwlAlert', '✅ IP 白名单已保存', 'success');
+    setTimeout(() => document.getElementById('ipwlAlert').style.display = 'none', 3000);
+  } else {
+    showAlert('ipwlAlert', '❌ ' + d.msg, 'error');
+  }
+}
+
+function toggleIpwl() {
+  // Visual feedback only, save button does the actual work
+}
+
+function escapeHtml(str) {
+  if (!str) return '';
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// ============================
+// v1.3.48 File search in file manager
+// ============================
+async function searchCurrentFiles() {
+  const query = document.getElementById('fileSearchInput').value.trim();
+  if (!query) { refreshFiles(); return; }
+  
+  let basePath;
+  if (isAdminMode) {
+    basePath = currentAdminPath;
+  } else {
+    const sites = await api('/sites');
+    if (!sites.data) return;
+    const site = sites.data.find(s => s.id == currentSiteId);
+    if (!site) return;
+    basePath = site.site_path;
+  }
+  
+  const d = await api('/files/search?path=' + encodeURIComponent(basePath) + '&q=' + encodeURIComponent(query));
+  if (d.code !== 0) { showAlert('filesAlert', d.msg); return; }
+  
+  const tbody = document.getElementById('filesTable');
+  if (!d.data || d.data.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:40px;color:var(--text-dim);">未找到匹配的文件</td></tr>';
+    return;
+  }
+  
+  tbody.innerHTML = d.data.map(f => {
+    const icon = getFileIcon(f.name);
+    return '<tr><td><span>' + icon + ' </span><span style="font-family:monospace;font-size:12px;">' + f.name + '</span><br><span style="font-size:11px;color:var(--text-dim);">' + f.path + '</span></td><td>' + formatSize(f.size) + '</td><td>' + f.modified + '</td><td></td><td></td></tr>';
+  }).join('');
+}
+
+function formatSize(bytes) {
+  if (bytes < 1024) return bytes + ' B';
+  if (bytes < 1024*1024) return (bytes/1024).toFixed(1) + ' KB';
+  return (bytes/1024/1024).toFixed(1) + ' MB';
+}
 </script>
 <!-- 文件右键菜单 -->
 <div id="fileContextMenu" style="display:none; position:fixed; background:var(--card); border:1px solid var(--border); border-radius:8px; box-shadow:0 4px 12px rgba(0,0,0,0.15); padding:4px 0; min-width:140px; z-index:9999;">
   <div id="ctxDownloadItem" class="ctx-item" onclick="ctxDownload()">⬇️ 下载</div>
   <div id="ctxEditItem" class="ctx-item" onclick="ctxEdit()">✏️ 编辑</div>
   <div id="ctxExtractItem" class="ctx-item" style="display:none;" onclick="ctxExtract()">📦 解压</div>
+  <div class="ctx-item" onclick="ctxRename()">✏️ 重命名</div>
   <div class="ctx-divider"></div>
   <div class="ctx-item ctx-danger" onclick="ctxDelete()">🗑️ 删除</div>
 </div>
@@ -3701,5 +4440,15 @@ function ctxDelete() { document.getElementById("fileContextMenu").style.display 
 .ctx-item:hover { background:var(--bg-soft); }
 .ctx-item.ctx-danger { color:var(--red); }
 .ctx-divider { height:1px; background:var(--border); margin:4px 0; }
+
+/* v1.3.48: Toast 通知系统 */
+.toast-container { position: fixed; top: 20px; right: 20px; z-index: 99999; display: flex; flex-direction: column; gap: 8px; }
+.toast { padding: 14px 20px; border-radius: 10px; font-size: 14px; font-weight: 500; box-shadow: 0 4px 16px rgba(0,0,0,0.2); animation: toastSlideIn 0.3s ease, toastFadeOut 0.3s ease 4s forwards; max-width: 380px; display: flex; align-items: center; gap: 10px; }
+.toast.success { background: #16a34a; color: #fff; }
+.toast.error { background: #dc2626; color: #fff; }
+.toast.info { background: #2563eb; color: #fff; }
+.toast.warning { background: #d97706; color: #fff; }
+@keyframes toastSlideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+@keyframes toastFadeOut { 0%, 80% { opacity: 1; } 100% { opacity: 0; transform: translateY(-10px); } }
 </style>
 </body></html>
